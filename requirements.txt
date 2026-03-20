@@ -1,0 +1,16 @@
+# FastAPI and server
+fastapi==0.115.0
+uvicorn==0.30.0
+python-dotenv==1.0.1
+
+# HTTP client (async)
+httpx==0.27.0
+
+# LangChain and LangGraph
+langchain==0.3.0
+langgraph==0.2.0
+langchain-openai==0.2.0
+langchain-core==0.3.0
+
+# OpenAI
+openai==1.50.0

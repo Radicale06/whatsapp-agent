@@ -1,0 +1,23 @@
+services:
+  whatsapp-agent:
+    build: .
+    container_name: whatsapp-agent-dev
+    env_file:
+      - .env
+    environment:
+      - DEBUG=true
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+      - ./run.py:/app/run.py
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+networks:
+  default:
+    name: agent-network
+    external: true

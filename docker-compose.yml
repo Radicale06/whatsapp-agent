@@ -1,0 +1,25 @@
+services:
+  whatsapp-agent:
+    build: .
+    container_name: whatsapp-agent
+    env_file:
+      - .env
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./data:/app/data
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  default:
+    name: agent-network
+    external: true
